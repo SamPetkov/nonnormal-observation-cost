@@ -10,6 +10,20 @@ $$
 
 For fixed error tolerance between zero and one half, the logarithm of the optimal expected number of sampled transitions, divided by $\tau$, tends to $2\gamma$. The target chain's fast modes decay at the larger rate $\beta=254/103$. The distinction is what makes this example useful.
 
+<!-- mathematical-illustration -->
+## Why does a longer wait hide the arrow of time?
+
+Take one snapshot of either four-state system below and every state has the same chance of appearing. Take a second snapshot soon afterwards and you can see a difference. In the first system, going from state 2 to state 3 is more likely than going from 3 to 2. In the reversible system, those two probabilities match. Wait longer and even the differences between the two grids shrink.
+
+How many observations compensate for a long wait? Under Aznagulov’s sampling rules, a test must limit false alarms even on equilibrium systems with hidden states. Petkov constructs a reversible chain that mimics the target’s slowest decay. For this target, the optimal expected number of sampled transitions grows exponentially with the minimum wait. Its growth exponent is twice the reversible chain’s **next** decay rate.
+
+![Two four-by-four grids of ordered state pairs grow nearly identical as the gap between snapshots widens, and the total variation distance falls from about 13.5% to 0.014%.](docs/intuition/motion.gif)
+
+Circle area gives the computed probability of each ordered pair for two specific chains, while the curve measures their separation at one lag at a time.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## Preprint
 
 [Samuil Petkov](https://orcid.org/0009-0009-9889-253X), École normale supérieure, Université PSL, Paris, France. [*Observation cost of nonequilibrium in nonnormal networks: a matched exponent for an explicit four-state generator*](https://hexagonmath.org/abs/2611.00661v1). Hexagon 2611.00661v1, 19 November 2026. [PDF](https://hexagonmath.org/pdf/2611.00661v1) · [LaTeX](paper/main.tex)

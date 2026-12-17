@@ -1,5 +1,7 @@
 # Observation cost in a four-state nonnormal network
 
+[Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 86 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
+
 The question is how many snapshots reveal that a stationary Markov chain is out of equilibrium. A test may choose its next observation time based on the record so far, subject to a minimum delay $\tau$. The false-alarm constraint covers every finite stationary reversible chain seen through deterministic labels, even if its hidden state space is much larger.
 
 The paper constructs a nonnormal four-state chain and a reversible path that share a slow mode. The path's next relaxation rate is
@@ -50,7 +52,7 @@ The companion includes two further tests.
 - [Four-parameter family](checks/check_affine_family.py) checks the matrix identities, exact uniform entry and frequency bounds and all 16 corners of the parameter box.
 - [Interacting paths](checks/check_interacting_family.py) constructs 16-state and 64-state chains using two independent formulas. It compares their rates, coordinate restrictions and shared tensor modes.
 
-These checks concern finite algebra. The uniform error control, lower bound for stopped histories and extension to arbitrary chain lengths rely on arguments in the paper. This repository contains no Lean formalization.
+These checks concern finite algebra. The uniform error control, lower bound for stopped histories and extension to arbitrary chain lengths rely on arguments in the paper.
 
 ## Source and reuse
 

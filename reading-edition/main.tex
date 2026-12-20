@@ -1,0 +1,1082 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,amsmath,amssymb}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{
+  pdftitle={Observation cost of nonequilibrium in nonnormal networks},
+  pdfauthor={Samuil Petkov}
+}
+
+\usepackage[scaled=1.055]{cochineal}
+\usepackage{xcolor}
+\definecolor{CrossRef}{HTML}{174CA0}
+\definecolor{CitationGreen}{HTML}{006955}
+\definecolor{ExternalLink}{HTML}{802F3E}
+\definecolor{ProofLink}{HTML}{693A90}
+\hypersetup{colorlinks=true,linkcolor=CrossRef,citecolor=CitationGreen,urlcolor=ExternalLink,filecolor=ProofLink,pdfborder={0 0 0}}
+\providecommand{\proofhref}[2]{\href{#1}{\textcolor{ProofLink}{#2}}}
+\begin{document}
+
+\title[Observation cost of nonequilibrium in nonnormal networks]{Observation cost of nonequilibrium in nonnormal networks:\\ a matched exponent for an explicit four-state generator}
+
+\author{Samuil Petkov}
+\address{Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France}
+\email{samuil.petkov@phys.ens.psl.eu}
+
+\date{1 November 2026}
+
+\begin{abstract}
+We consider detection of nonequilibrium from passive, causally scheduled snapshots of a stationary continuous-time Markov chain, with gaps between snapshots of at least $\tau$. False alarms must be controlled uniformly over every finite stationary detailed-balance chain observed through a deterministic labelling, with no restriction on hidden dimension, rates, stationary label law or mixing time. Aznagulov showed that for normal generators the optimal snapshot cost grows like $e^{2\gamma_{\rm irr}\tau}$, and that for nonnormal generators its exponent lies in a spectral window. For an explicit nonnormal four-state generator $Q_4$, with a real slow mode and residual damping $\beta$, we prove that $\tau^{-1}\log N^*\to2\gamma$, where $\gamma=(701-\sqrt{158761})/126\in(2,\beta)$ is a relaxation rate of an explicit reversible birth--death comparator; for $Q_4$ this exponent lies strictly inside the window $[2,2\beta]$. The comparator comes from an ordered-eigenfunction completion lemma: among $\pi$-reversible generators with a prescribed strictly monotone eigenfunction and eigenvalue, a birth--death generator maximizes the entire Dirichlet form. The upper bound uses symmetric two-lag scores whose stationary mean is nonpositive under every hidden reversible model, together with a positive-operator tilt lemma that gives the moment-generating bound $e^{32n\theta^2}$ for a deterministic number $n$ of dependent transitions, uniformly over the null class. We also show that the two-lag pair-law approximation exponent of $Q_4$ by hidden reversible models is $\gamma$, that the cost exponent $2\gamma$ holds uniformly over a four-parameter box of nonnormal deformations, and that it extends to interacting path families on $\{1,2,3,4\}^d$ built from tensor lifts. More generally, if $u$ has distinct entries and is an eigenvector of $Q$ and of its $L^2(\pi)$-adjoint with eigenvalue $-\lambda$, the exponent is $2\gamma^*$ whenever $\gamma^*<\beta$, where $\gamma^*$ is the restricted gap of the completion.
+
+\medskip
+\noindent\textbf{Mathematics Subject Classification (2020).} Primary 62M02; Secondary 60J27, 82C05.
+
+\noindent\textbf{Keywords.} nonequilibrium detection; detailed balance; nonnormal generators; continuous-time Markov chains; hypothesis testing; birth--death processes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+What controls the optimal cost of detecting nonequilibrium when relaxation and circulation do not commute? We consider a finite irreducible row generator $Q$ started in its stationary law $\pi$, with all states even under time reversal. An observer records passive snapshots of the state at causally chosen times whose gaps are at least $\tau$, and must decide whether the record could have come from an equilibrium system. The null hypothesis contains all finite stationary detailed-balance chains with deterministic labels, without bounds on dimension, rates or mixing time. The question is the exponential rate in $\tau$ of the minimal expected number of snapshots, and the target is a matching lower and upper bound.
+
+Aznagulov \cite{Aznagulov2026} introduced this observation contract and null class. For an irreversible normal generator, the minimal expected record length is of order $e^{2\gamma_{\rm irr}\tau}\log(1/\alpha)$ \cite[Eq.~(3)]{Aznagulov2026}, where $\gamma_{\rm irr}$ is the smallest damping among non-real eigenvalues. For general $Q$, the exponent is bracketed between twice the spectral gap of the additive reversible part and twice the slowest damping among irreversibly visible eigenvalues, the upper bound being stated when the slowest visible level is a single real eigenvalue or a single complex pair \cite[Eq.~(12)]{Aznagulov2026}. The passive causal observation contract, the unrestricted stationary hidden-equilibrium null, the causal row-relative-entropy lower-bound method and the concentration of antisymmetric Poissonized currents \cite[Eq.~(8)]{Aznagulov2026} are taken from that work.
+
+This note determines the exponent for explicit nonnormal targets in which that window does not close. The main results are the following.
+\begin{enumerate}
+\item An ordered-eigenfunction completion lemma (Lemma~\ref{lem:completion}): given a stationary law and a strictly increasing mean-zero function $u$, an explicit birth--death generator $B$ with $Bu=-\lambda u$ maximizes the Dirichlet form among all reversible generators with the same eigenpair.
+\item For an explicit nonnormal generator $Q_4$ on four states, the two-lag pair-law approximation exponent by hidden reversible models equals $\gamma$, a relaxation rate of the completion $B$ (Theorem~\ref{thm:pair}).
+\item A positive-operator tilt lemma (Lemma~\ref{lem:posop}): if two bounded symmetric two-lag scores have nonpositive stationary mean under \emph{every} hidden reversible model, then their sum along one stationary dependent trajectory with a deterministic number of transitions has moment-generating function at most $e^{32n\theta^2}$, uniformly over the null class.
+\item The matched cost exponent $2\gamma$ for $Q_4$ (Theorem~\ref{thm:main}). For $Q_4$ the window of \cite[Eq.~(12)]{Aznagulov2026} is $[2,2\beta]$, and $2<2\gamma<2\beta$.
+\item The same exponent uniformly over a four-parameter box $|\theta|\le10^{-3}$ of nonnormal deformations of $Q_4$ (Theorem~\ref{thm:box}), and for interacting path families on $\{1,2,3,4\}^d$ obtained by tensor lifts (Theorem~\ref{thm:path}).
+\item For a class of generators with a two-sided slow eigenvector $Qu=Q^\sharp u=-\lambda u$, the exponent is $2\gamma^*$ whenever $\gamma^*<\beta$, where $\gamma^*$ is the restricted gap of the completion; the lower bound $2\min\{\beta,\gamma^*\}$ holds throughout the class, and this expression is not the exponent in general when $\gamma^*\ge\beta$ (Theorem~\ref{thm:class}).
+\end{enumerate}
+The scores in (3) are symmetric under endpoint exchange and generally nonzero on diagonal pairs, so they are outside the antisymmetric-score hypothesis of \cite[Eq.~(8)]{Aznagulov2026}; the lemma uses the quantifier over all hidden stationary laws, which permits reversible changes of stationary law in its proof.
+
+\medskip
+\noindent\textbf{Scope.} The exponents are proved for the displayed targets only: the four-state generator $Q_4$, the box around it, the path families built from it, and the class of Theorem~\ref{thm:class} in the regime $\gamma^*<\beta$. No general nonnormal spectral formula, sharp prefactors, or optimal dependence on $\alpha$ is asserted. For the path families, no simultaneous limit in $d$ and $\tau$ is claimed, the history-comparison constant depends on $d$, and general noncommuting interactions and unbounded degree are not covered. Our comparison with earlier work is limited to the works cited in Section~\ref{sec:prior}.
+
+\section{Setting}
+\label{sec:setting}
+
+All rates use one fixed physical time unit, and logarithms are natural. For a probability vector $\pi$ with positive entries, $\langle f,g\rangle_\pi=\sum_i\pi_if_ig_i$ and $\|f\|_\pi^2=\langle f,f\rangle_\pi$; $D_\pi=\operatorname{diag}(\pi)$, and $\mathbf 1$ is the constant vector. For a matrix, $\|\cdot\|_{\max}$ is the largest absolute entry.
+
+\begin{definition}[Observation contract and null class]
+\label{def:contract}
+Let $Q$ be a finite irreducible reciprocal row generator with stationary law $\pi$, started from $\pi$. A \emph{passive causal procedure with minimum gap $\tau$} records the state at an initial time and at subsequent times whose gaps are at least $\tau$; each gap, the decision to stop, and the final decision may depend on the past record and on private randomness. Let $N\in\{0,1,2,\ldots\}\cup\{\infty\}$ be the number of sampled transitions before stopping, with $N=\infty$ if the procedure never stops. The \emph{null class} $\mathcal H$ consists of all observations $\ell(Z_t)$ of finite stationary continuous-time Markov chains $Z$ satisfying detailed balance, through deterministic label maps $\ell$ into the observed state space; the hidden dimension, rates, stationary label marginal and mixing time are unrestricted, and reducible stationary models are permitted. For $0<\alpha<1/2$, $N^*(Q,\tau,\alpha)$ is the infimum of $\mathbb E_QN$ over passive causal procedures with minimum gap $\tau$ whose probability of stopping and rejecting equilibrium is at most $\alpha$ under every member of $\mathcal H$ and at least $1-\alpha$ under $Q$, with $\inf\emptyset=+\infty$.
+\end{definition}
+
+Counting the initial snapshot as well gives $N+1$ observations; this additive change does not affect any logarithmic exponent below.
+
+\begin{remark}[Comparison with the contract of \cite{Aznagulov2026}]
+\label{rem:contract}
+In \cite{Aznagulov2026}, $N^*(Q,\tau_0,\alpha)$ is the least expected number $\mathbb E_QN$ of observed transitions over tests with false-positive probability at most $\alpha$ for every hidden equilibrium model and false-negative probability at most $\alpha$ under $Q$; gaps are at least $\tau_0$, are chosen from the past record and private randomness, and the process starts in stationarity. Definition~\ref{def:contract} counts the same quantity under the same two error constraints. The requirement ``rejects with probability at least $1-\alpha$ under $Q$'' coincides with ``false-negative probability at most $\alpha$'' for every procedure with $\mathbb E_QN<\infty$, which are the only procedures that affect the infimum when it is finite. Allowing reducible stationary hidden models can only enlarge $\mathcal H$, hence only increase $N^*$. Every lower bound below uses an irreducible hidden model, and every upper bound controls the enlarged class, so all exponents below hold for either reading of the null class. Our results are stated for $0<\alpha<1/2$; \cite[Eq.~(3)]{Aznagulov2026} is stated for $0<\alpha\le1/4$.
+\end{remark}
+
+We use the following elementary bound for relative entropy: for probability vectors $p,r$ with $r>0$,
+\begin{equation}
+D_{\rm KL}(p\Vert r)\le\sum_j\frac{(p_j-r_j)^2}{r_j}.
+\label{eq:chisq}
+\end{equation}
+
+\section{The ordered-eigenfunction completion lemma}
+
+\begin{lemma}[Ordered completion]
+\label{lem:completion}
+Let $n\ge3$, $\pi_i>0$, $\sum_i\pi_i=1$, and $u_1<\cdots<u_n$ with $\sum_i\pi_i u_i=0$. Fix $\lambda>0$. Define a reversible birth--death generator $B$ by its conductances
+\[
+c_k=\pi_k B_{k,k+1}=\pi_{k+1}B_{k+1,k}
+=-\lambda\frac{\sum_{i\le k}\pi_i u_i}{u_{k+1}-u_k},
+\]
+with no other off-diagonal edges and rows summing to zero. Then $c_k>0$, $Bu=-\lambda u$, and every $\pi$-reversible generator $R$ satisfying $Ru=-\lambda u$ obeys
+\[
+\langle v,-Rv\rangle_\pi\le\langle v,-Bv\rangle_\pi
+\quad\hbox{for every real }v.
+\]
+Thus $B$ maximizes the entire Dirichlet form within this constrained class, and in particular maximizes the gap restricted to $\{\mathbf1,u\}^{\perp_\pi}$.
+\end{lemma}
+
+\begin{proof}
+Every proper prefix $S_k=\sum_{i\le k}\pi_i u_i$ is negative, since the weighted mean on a strict lower segment is below the full mean zero. Hence $c_k>0$. Taking $S_0=S_n=0$, direct subtraction gives
+\[
+(-Bu)_i=\frac{-\lambda S_{i-1}+\lambda S_i}{\pi_i}=\lambda u_i.
+\]
+For any $v$, choose $z$ up to a constant by
+\[
+z_{k+1}-z_k=\frac{(v_{k+1}-v_k)^2}{u_{k+1}-u_k}.
+\]
+Weighted Cauchy--Schwarz on consecutive increments yields
+\[
+(v_j-v_i)^2\le(u_j-u_i)(z_j-z_i),\qquad i<j.
+\]
+With $d_{ij}=\pi_iR_{ij}=\pi_jR_{ji}\ge0$, reversibility and summation by parts imply
+\[
+\begin{aligned}
+\langle v,-Rv\rangle_\pi
+&=\sum_{i<j}d_{ij}(v_i-v_j)^2\\
+&\le\sum_{i<j}d_{ij}(u_j-u_i)(z_j-z_i)\\
+&=\lambda\langle z,u\rangle_\pi
+=-\lambda\sum_{k<n}S_k(z_{k+1}-z_k)\\
+&=\sum_{k<n}c_k(v_{k+1}-v_k)^2
+=\langle v,-Bv\rangle_\pi.
+\end{aligned}
+\]
+Both operators preserve the stated orthogonal complement, so the restricted spectral conclusion follows from the Rayleigh variational formula.
+\end{proof}
+
+\section{The four-state generator \texorpdfstring{$Q_4$}{Q4} and its comparator}
+\label{sec:Q4}
+
+For uniform $\pi$ on four states, let $u=(-10,-1,2,9)^\top$ and
+\[
+Q_4=\frac1{383160}
+\begin{pmatrix}
+-357728&295735&1126&60867\\
+160327&-767390&606361&702\\
+194566&238825&-759812&326421\\
+2835&232830&152325&-387990
+\end{pmatrix}.
+\]
+All off-diagonal rates are positive, $Q_4u=Q_4^\top u=-u$, and its remaining eigenvalues are
+\[
+-\beta\pm i\omega,\qquad
+\beta=\frac{254}{103},\quad \omega^2=\frac{3887}{424360}.
+\]
+The comparator $B$ of Lemma~\ref{lem:completion} (with $\lambda=1$) has consecutive rates $10/9,11/3,9/7$. These rational identities, and those below, can be checked by exact arithmetic.
+
+Put
+\[
+\Pi=\tfrac14\mathbf1\mathbf1^\top,\qquad
+U=\frac{uu^\top}{186},\qquad F=I-\Pi-U.
+\]
+The identities $Q_4u=Q_4^\top u=-u$, $Q_4\mathbf1=Q_4^\top\mathbf1=0$, and
+\[
+[(Q_4+\beta I)^2+\omega^2 I]F=0
+\]
+give the reducing decomposition
+\begin{equation}
+e^{tQ_4}=\Pi+e^{-t}U+
+e^{-\beta t}\left[\cos(\omega t)F+
+\frac{\sin(\omega t)}{\omega}(Q_4+\beta I)F\right].
+\label{eq:Q4semigroup}
+\end{equation}
+For the symmetric path generator $B$, direct calculation gives
+\[
+\det(xI+B)=x(x-1)\left(x^2-\frac{701}{63}x+\frac{440}{21}\right).
+\]
+Its relaxation rates are $0,1,\gamma,\Gamma$, where
+\[
+\gamma=\frac{701-\sqrt{158761}}{126},\qquad
+\Gamma=\frac{701+\sqrt{158761}}{126},\qquad 2<\gamma<\beta.
+\]
+
+\begin{proposition}[No same-state completion reaches $\beta$]
+\label{prop:obstruction}
+For
+\[
+v=(-32,37,34,-39)^\top,\qquad
+z=(0,529,532,9053/7)^\top,
+\]
+one has $v\perp\mathbf1,u$ and the exact certificate
+\[
+\frac{\langle z,u\rangle_\pi}{\langle v,v\rangle_\pi}
+=\frac{42611}{17745}<\beta,\qquad
+\beta-\frac{42611}{17745}=\frac{118297}{1827735}>0.
+\]
+Consequently every same-state generator $R$ reversible with respect to the same uniform $\pi$ and retaining $Ru=-u$ has restricted gap at most $42611/17745$, below the residual damping of $Q_4$.
+\end{proposition}
+
+The proposition concerns generators on the same four states. The hidden models in the remaining sections are unrestricted, and the proposition is not used in the statistical results.
+
+\section{Two-lag approximation by unrestricted hidden equilibrium models}
+\label{sec:pair}
+
+For any finite stationary detailed-balance hidden CTMC $\mathcal R$ and deterministic label map into $\{1,2,3,4\}$, let
+\[
+J_{\mathcal R}(t)_{ij}
+=\Pr\{\ell(Z_0)=i,\ell(Z_t)=j\}.
+\]
+The stationary label marginal need not equal $\pi$. Define
+\[
+d_2(\tau)=\inf_{\mathcal R}\max_{k=1,2}
+\left\|J_{\mathcal R}(k\tau)-D_\pi e^{k\tau Q_4}\right\|_{\max}.
+\]
+The same model supplies both lags, but its dimension, rates, stationary law and labeling may change with $\tau$. Reducible stationary models are permitted.
+
+\begin{theorem}[Pair-approximation exponent]
+\label{thm:pair}
+For this fixed target and null class,
+\[
+\lim_{\tau\to\infty}-\frac1\tau\log d_2(\tau)=\gamma.
+\]
+\end{theorem}
+
+This statement concerns joint pair expectations, not statistical detection on a dependent trajectory; the statistical results are in Sections~\ref{sec:posop}--\ref{sec:main}.
+
+\begin{proof}
+\emph{Upper approximation bound.}
+The identity-labeled generator $B$ is admissible. It has the same projectors $\Pi,U$ as $Q_4$ and residual decay at rates $\gamma,\Gamma$. Since $\beta>\gamma$, their finite spectral decompositions give
+\begin{equation}
+\|e^{tQ_4}-e^{tB}\|_{\max}\le C_0e^{-\gamma t},
+\qquad d_2(\tau)\le C_0'e^{-\gamma\tau}.
+\label{eq:upperapprox}
+\end{equation}
+
+\emph{A fixed pointwise certificate.}
+Choose a real vector $w$ with $Bw=-\gamma w$ and $\|w\|_\pi=1$. The distinct eigenvalues and symmetry of $B$ imply $w\perp_\pi\mathbf1,u$ and $Fw=w$. Define $\psi_1=0$ and
+\[
+\psi_{k+1}-\psi_k
+=\frac{(w_{k+1}-w_k)^2}{u_{k+1}-u_k}.
+\]
+Weighted Cauchy--Schwarz gives
+\begin{equation}
+(w_i-w_j)^2\le(u_i-u_j)(\psi_i-\psi_j)
+\quad\hbox{for every }i,j.
+\label{eq:certificate}
+\end{equation}
+Using $-Bu=u$, consecutive-edge equality and $-Bw=\gamma w$ gives
+\[
+\langle\psi,u\rangle_\pi
+=\langle\psi,-Bu\rangle_\pi
+=\sum_{k=1}^3 c_k(\psi_{k+1}-\psi_k)(u_{k+1}-u_k)
+=\langle w,-Bw\rangle_\pi=\gamma.
+\]
+
+\emph{Uniform consequences of a putative faster approximation.}
+Fix $\gamma<b<\beta$ and suppose an unbounded sequence $\tau$ admits hidden comparators with pair error $\delta_\tau\le e^{-b\tau}$. On stationary support write their generators as $-H_\tau$ and their stationary laws as $\mu_\tau$. Zero-mass states can be discarded; detailed balance makes $H_\tau$ nonnegative and self-adjoint on $L^2(\mu_\tau)$. Let $V_\tau a=a\circ\ell_\tau$ and $P_\tau(s)=e^{-sH_\tau}$.
+
+Row sums of the pair matrices imply that their stationary label marginals $\rho_\tau$ satisfy $|\rho_\tau(i)-\pi_i|\le4\delta_\tau$. Therefore, for any fixed label functions $a,c$,
+\[
+\begin{aligned}
+|\langle V_\tau a,V_\tau c\rangle-\langle a,c\rangle_\pi|
+&\le4\delta_\tau\sum_i|a_ic_i|,\\
+|\langle V_\tau a,P_\tau(k\tau)V_\tau c\rangle
+-\langle a,e^{k\tau Q_4}c\rangle_\pi|
+&\le\delta_\tau\|a\|_1\|c\|_1,\quad k=1,2.
+\end{aligned}
+\]
+These constants depend only on fixed four-label functions, not hidden dimensions, rates or stationary masses.
+
+\emph{Slow-mode saturation.}
+Put $f_\tau=V_\tau u$ and $A=\|u\|_\pi^2=186/4$. Since $Q_4u=-u$, the preceding bounds give
+\[
+\begin{aligned}
+|\|f_\tau\|^2-A|&\le744\delta_\tau,\\
+|\langle f_\tau,P_\tau(k\tau)f_\tau\rangle-Ae^{-k\tau}|
+&\le484\delta_\tau,\quad k=1,2.
+\end{aligned}
+\]
+Self-adjointness and the semigroup identity yield
+\[
+\begin{aligned}
+\|(e^\tau P_\tau(\tau)-I)f_\tau\|^2
+&=e^{2\tau}\langle f_\tau,P_\tau(2\tau)f_\tau\rangle
+-2e^\tau\langle f_\tau,P_\tau(\tau)f_\tau\rangle+\|f_\tau\|^2\\
+&\le2196\delta_\tau e^{2\tau}.
+\end{aligned}
+\]
+For $0<s\le\tau$, the inequality $|x^{s/\tau}-1|\le|x-1|$ for $x\ge0$, applied by spectral calculus to $e^\tau P_\tau(\tau)$, gives
+\[
+\|(P_\tau(s)-e^{-s}I)V_\tau u\|
+\le\sqrt{2196}\,e^{\tau-s}\sqrt{\delta_\tau}\longrightarrow0.
+\]
+Here $b>2$ is essential and follows from $b>\gamma>2$. For each fixed $s$, the convergence is uniform over the proposed hidden comparators.
+
+\emph{Fast covariance.}
+Write $a_\tau=\|V_\tau w\|^2$ and
+$F_\tau(t)=\langle V_\tau w,P_\tau(t)V_\tau w\rangle$. The marginal estimate gives $|a_\tau-1|\le16\delta_\tau$. Since $Fw=w$, the target spectral decomposition bounds its autocorrelation by $M e^{-\beta t}$ for a fixed finite $M$. The positive hidden spectral measure then gives
+\[
+0\le F_\tau(\tau)\le M e^{-\beta\tau}+16\delta_\tau
+\le K e^{-b\tau},\qquad K=M+16.
+\]
+For large $\tau$, $a_\tau>0$. Normalize the spectral measure of $V_\tau w$ to a probability measure $\nu_\tau$. Concavity, with $0<s<\tau$, implies
+\[
+\begin{aligned}
+\frac{F_\tau(s)}{a_\tau}
+&=\int(e^{-\tau r})^{s/\tau}\,d\nu_\tau(r)\\
+&\le\left(\int e^{-\tau r}\,d\nu_\tau(r)\right)^{s/\tau},
+\end{aligned}
+\]
+so $F_\tau(s)\le a_\tau^{1-s/\tau}K^{s/\tau}e^{-bs}$ and
+$\limsup_{\tau\to\infty}F_\tau(s)\le e^{-bs}$ for every fixed $s>0$. No bound on hidden spectral support or mixing enters.
+
+\emph{Finite-lag transfer and contradiction.}
+For any fixed hidden model, detailed balance and stationarity give
+\begin{equation}
+\langle Va,(I-e^{-sH})Vc\rangle_\mu
+=\frac12\sum_{i,j}J_{\mathcal R}(s)_{ij}(a_i-a_j)(c_i-c_j).
+\label{eq:dirichlet}
+\end{equation}
+The weights are nonnegative. Applying the pointwise certificate \eqref{eq:certificate} therefore yields
+\[
+a_\tau-F_\tau(s)
+\le\langle V_\tau\psi,(I-P_\tau(s))V_\tau u\rangle.
+\]
+The left side has lower limit at least $1-e^{-bs}$. Slow-mode saturation and the marginal estimate make the right side converge to
+$(1-e^{-s})\langle\psi,u\rangle_\pi=\gamma(1-e^{-s})$; indeed $\|V_\tau\psi\|\le\|\psi\|_\infty$. Hence
+\[
+1-e^{-bs}\le\gamma(1-e^{-s})\quad\hbox{for every fixed }s>0.
+\]
+Taking $s=(b-\gamma)/b^2$ contradicts this inequality, because
+\[
+(1-e^{-bs})-\gamma(1-e^{-s})
+\ge(b-\gamma)s-\tfrac12b^2s^2
+=\frac{(b-\gamma)^2}{2b^2}>0.
+\]
+The auxiliary $s$ constrains a proposed reversible semigroup; it is not an observation at a forbidden short gap.
+
+\emph{Infimum and sequence argument.}
+For each fixed $b\in(\gamma,\beta)$, an unbounded sequence with $d_2(\tau)<e^{-b\tau}$ would supply actual comparators with errors below that threshold, contradicting the preceding uniform argument. Thus $d_2(\tau)\ge e^{-b\tau}$ eventually, without an attained infimum. Combining with the upper approximation bound gives
+\[
+\gamma-\frac{\log C_0'}\tau
+\le-\frac1\tau\log d_2(\tau)\le b.
+\]
+Letting $\tau\to\infty$ and then $b\downarrow\gamma$ proves the theorem.
+\end{proof}
+
+The pair theorem does not itself construct a test or establish concentration of symmetric covariance estimates from one dependent record. Section~\ref{sec:posop} supplies a separate positive-operator argument. It adds no null mixing bound, independent reset or i.i.d.-pair assumption.
+
+\section{Symmetric two-lag scores and the positive-operator lemma}
+\label{sec:posop}
+
+The following argument concerns the same fixed $Q_4$, physical clock and unrestricted stationary hidden-equilibrium null. The alternative is fully observed on four states. At each sampled transition the observer privately chooses lag $\tau$ or $2\tau$, independently and fairly, before seeing its endpoint. A fixed number of transitions suffices.
+
+\subsection{A universal stationary score}
+Retain the normalized $\gamma$-eigenvector $w$ and certificate $\psi$ of Section~\ref{sec:pair}. Given $\varepsilon>0$, choose
+\[
+\gamma<b<\min\{\beta,\gamma+\varepsilon/2\},\qquad
+s=\frac{b-\gamma}{b^2},\qquad
+\Delta=1-e^{-bs}-\gamma(1-e^{-s})>0.
+\]
+Indeed $\Delta\ge(b-\gamma)^2/(2b^2)$. Set $Z=e^{-s}\|\psi\|_\infty$ and $\kappa=Z^2/\Delta$. These constants are positive. For $\tau\ge s$, put
+\[
+p=\frac{s}{\tau},\quad A_\tau=1-(1-p)e^{-bs},\quad
+L_\tau=p e^{b(\tau-s)},\quad c=1-e^{-s},
+\]
+\[
+\phi_\tau(i)=A_\tau w_i^2-c\psi_i u_i-\kappa u_i^2-\Delta/4.
+\]
+Define the symmetric scores
+\begin{equation}
+\begin{aligned}
+\ell_1(i,j)&=\tfrac12(\phi_\tau(i)+\phi_\tau(j))
+-2L_\tau w_iw_j+4\kappa e^\tau u_i u_j,\\
+\ell_2(i,j)&=\tfrac12(\phi_\tau(i)+\phi_\tau(j))
+-2\kappa e^{2\tau}u_i u_j.
+\end{aligned}
+\label{eq:scores}
+\end{equation}
+
+\begin{lemma}[Score means]
+\label{lem:scoremeans}
+The fair-lag stationary mean of $\ell_1,\ell_2$ is nonpositive under every hidden null, even with a different stationary label marginal. Under $Q_4$ it is at least $\Delta/2$ for all sufficiently large $\tau$.
+\end{lemma}
+
+\begin{proof}
+For a hidden null, write its semigroup as $e^{-tH}$ and label lift as $V$. Put
+\[
+a=\|Vw\|^2,\quad f=\langle Vw,e^{-\tau H}Vw\rangle,\quad
+c_{\psi u}=\langle V\psi,Vu\rangle,\quad
+D=\|(e^\tau e^{-\tau H}-I)Vu\|^2.
+\]
+The pointwise certificate and finite-lag Dirichlet identity \eqref{eq:dirichlet} give
+\[
+a-\langle Vw,e^{-sH}Vw\rangle
+\le c c_{\psi u}+Z\sqrt D.
+\]
+Here spectral calculus gives
+$\|(e^{-sH}-e^{-s}I)Vu\|\le e^{-s}\sqrt D$.
+Jensen's inequality and weighted arithmetic--geometric mean imply
+\[
+\langle Vw,e^{-sH}Vw\rangle
+\le a^{1-p}f^p\le(1-p)e^{-bs}a+L_\tau f.
+\]
+The zero cases follow by continuity. Since
+$Z\sqrt D\le\kappa D+\Delta/4$, it follows that
+\[
+A_\tau a-L_\tau f-c c_{\psi u}-\kappa D-\Delta/4\le0.
+\]
+Expanding $D$ shows that this expression is exactly the fair-lag mean of $\ell_1,\ell_2$.
+
+Under $Q_4$, the analogous covariance combination defining $D$ is zero because $Q_4u=-u$, while $a=1$ and $c_{\psi u}=\gamma$. Thus the raw score mean is
+\[
+\Delta+p e^{-bs}-\Delta/4
+-L_\tau\langle w,e^{\tau Q_4}w\rangle_\pi\ge\Delta/2
+\]
+eventually, using $b<\beta$.
+\end{proof}
+
+Define known finite arrays and a target margin by
+\[
+M_\tau=\max\{1,\max_{k,i,j}|\ell_k(i,j)|\},\quad
+r_k=\ell_k/M_\tau,\quad d_\tau=\Delta/(2M_\tau).
+\]
+Then $|r_k|\le1$, all null means are nonpositive and the target mean is at least $d_\tau$. Because $b>2$, the coefficients $e^{2\tau}$ and $e^\tau$ are eventually bounded by a constant times $e^{b\tau}/\tau$. Hence
+\begin{equation}
+M_\tau\le C_b\tau^{-1}e^{b\tau},\qquad
+d_\tau\ge c_b\tau e^{-b\tau}.
+\label{eq:margin}
+\end{equation}
+
+\subsection{The positive-operator lemma}
+
+\begin{lemma}[Positive-operator tilt lemma]
+\label{lem:posop}
+Suppose two symmetric label scores $r_1,r_2$, bounded by one, have nonpositive fair-lag stationary mean for \emph{every} finite stationary reversible hidden CTMC, allowing arbitrary label marginals. On one stationary null trajectory with independent fair successive gaps $\tau,2\tau$, let
+\[
+S_n=\sum_{j=1}^n r_{K_j}(Y_{j-1},Y_j).
+\]
+Then, uniformly over the hidden class,
+\[
+\mathbb E e^{\theta S_n}\le e^{32n\theta^2},
+\qquad 0\le\theta\le1.
+\]
+\end{lemma}
+
+\begin{proof}
+For one null, use its stationary support and write its generator as $R=-H$, stationary law as $\mu$, and
+\[
+T=e^{-\tau H},\quad K=\tfrac12(T+T^2),\quad
+A_{xy}=\tfrac12\sum_{k=1}^2(T^k)_{xy}r_k(\ell(x),\ell(y)).
+\]
+All three operators are self-adjoint in $L^2(\mu)$. Entrywise $|A|\le K$ and Markov contraction imply $\|A\|\le1$. For every nonnegative unit $h$, set $d=\langle h,(I-K)h\rangle$. We claim
+\[
+\langle h,Ah\rangle\le10\sqrt d.
+\]
+For $d\ge1/4$ the norm bound suffices. For $d<1/4$, initially take $h>0$, put $q=\|Th\|$ and $g=Th/q$. Spectral calculus on $\tau H\ge0$ gives
+\[
+q^2\ge1-2d,\quad \|g-h\|\le2\sqrt d,\quad
+\tau\langle g,Hg\rangle\le2d,\quad
+\langle g,(I-K)g\rangle\le2d.
+\]
+For completeness, use $I-T\preceq I-K$, $I-T^2\preceq2(I-T)$ and
+$x e^{-2x}\le1-e^{-x}$. Also $(1-t)^2\le1-(t+t^2)/2$ for $0\le t\le1$, so $\|Th-h\|\le\sqrt d$ and $1-q\le\sqrt d$. These prove the stated normalization bound; division by $q^2>1/2$ gives the two remaining estimates.
+
+Construct another genuine reversible generator by
+\[
+R^g_{xy}=R_{xy}\frac{g_y}{g_x}\quad(x\ne y),\qquad
+R^g_{xx}=-\sum_{y\ne x}R^g_{xy}.
+\]
+Its stationary law is $\nu_x=\mu_xg_x^2$, since the stationary edge flows are $\mu_xR_{xy}g_xg_y$, symmetric in $x,y$. Compare its stationary path law on $[0,2\tau]$ with the original generator started from this same $\nu$. The continuous-time path relative entropy is exactly
+\[
+D_{\rm KL}(\mathbb P^{R^g,\nu}\Vert\mathbb P^{R,\nu})
+=2\tau\langle g,Hg\rangle\le4d.
+\]
+Indeed, the logarithmic jump-rate contribution is the stationary mean of $\log g_y-\log g_x$, which vanishes. The remaining mean escape-rate difference is
+$\sum_x\mu_xg_x^2\sum_{y\ne x}R_{xy}(1-g_y/g_x)=\langle g,Hg\rangle$.
+
+Add the same independent fair lag coin to both path laws. The score mean under $R^g$ is nonpositive by the universal stationary hypothesis. Pinsker's inequality and $|r_k|\le1$ therefore bound its expectation under the original generator started at $\nu$ by $2\sqrt2\sqrt d$. Replacing the endpoint weight $g_x^2$ by $g_xg_y$ changes that mean by at most
+\[
+\frac12\sum_{k=1}^2\sum_{x,y}\mu_x(T^k)_{xy}g_x|g_y-g_x|
+\le\sqrt{2\langle g,(I-K)g\rangle}\le2\sqrt d.
+\]
+This follows from Cauchy--Schwarz in the stationary marked pair measure. The resulting expectation is $\langle g,Ag\rangle$. Replacing $g$ by $h$ costs at most $2\|A\|\|g-h\|\le4\sqrt d$. Thus
+$\langle h,Ah\rangle\le(6+2\sqrt2)\sqrt d<10\sqrt d$.
+For $h$ with zeros, apply this argument to normalized $h+\eta\mathbf1$ and let $\eta\downarrow0$. All bounds are uniform, also for reducible nulls.
+
+The tilted transfer matrix
+\[
+(T_\theta)_{xy}=\tfrac12\sum_{k=1}^2(T^k)_{xy}
+e^{\theta r_k(\ell(x),\ell(y))}
+\]
+is self-adjoint and entrywise nonnegative. Its norm is its Perron eigenvalue, with a nonnegative unit eigenvector $h$. Taylor's entrywise remainder is bounded by $(e/2)\theta^2K$ for $0\le\theta\le1$. Consequently,
+\[
+\begin{aligned}
+\|T_\theta\|
+&\le1-d+10\theta\sqrt d+(e/2)\theta^2\\
+&\le1+(25+e/2)\theta^2\le e^{32\theta^2}.
+\end{aligned}
+\]
+The exact dependent-history identity is
+\[
+\mathbb E_\mu e^{\theta S_n}
+=\langle\mathbf1,T_\theta^n\mathbf1\rangle_\mu
+\le\|T_\theta\|^n.
+\]
+This proves the lemma without treating pairs as independent.
+\end{proof}
+
+\begin{remark}
+The comparison generator $R^g$ changes rates and stationary marginals; the unrestricted null class permits both. No observable supermartingale or arbitrary-stopping validity is asserted.
+\end{remark}
+
+\section{The matched exponent for \texorpdfstring{$Q_4$}{Q4}}
+\label{sec:main}
+
+\begin{theorem}[Matched exponent]
+\label{thm:main}
+For each fixed $0<\alpha<1/2$,
+\[
+\lim_{\tau\to\infty}\frac{\log N^*(Q_4,\tau,\alpha)}{\tau}
+=2\gamma.
+\]
+More precisely, $N^*(Q_4,\tau,\alpha)\ge C^{-1}h_\alpha e^{2\gamma\tau}$ with $h_\alpha=(1-2\alpha)\log\frac{1-\alpha}{\alpha}$ for all large $\tau$, and for every $\varepsilon>0$ a fixed-horizon test achieves $N\le C_{\alpha,\varepsilon}e^{(2\gamma+\varepsilon)\tau}$ for all sufficiently large $\tau$. The null remains unrestricted in finite hidden dimension, rates, stationary label marginals and mixing time.
+\end{theorem}
+
+\subsection{Upper bound: an admissible fixed-horizon test}
+For the explicit scores \eqref{eq:scores} and $0<\alpha<1/2$, prespecify
+\[
+n=\left\lceil d_\tau^{-2}
+\max\{512\log(1/\alpha),20/\alpha\}\right\rceil.
+\]
+Collect $n$ transitions with the independent fair gap choices and reject equilibrium when $S_n\ge nd_\tau/2$. Since $0<d_\tau<1/2$, Lemma~\ref{lem:posop} applies with $\theta=d_\tau/128$ and gives
+\[
+\sup_{\mathcal R}\Pr_{\mathcal R}\{S_n\ge nd_\tau/2\}
+\le e^{-nd_\tau^2/512}\le\alpha.
+\]
+For power, use only the fixed known target's sampled-state kernel
+$P=\tfrac12(e^{\tau Q_4}+e^{2\tau Q_4})$. Its finite spectral decomposition implies $\|P-\Pi\|_{L^2(\pi)\to L^2(\pi)}\le1/2$ eventually. Write $W_j=r_{K_j}(Y_{j-1},Y_j)$ and $m=\mathbb E_QW_j\ge d_\tau$. The conditional expectations of $W_j-m$ given its starting or ending state are mean-zero functions with $L^2(\pi)$ norm at most one, by conditional Jensen and $\operatorname{Var}(W_j)\le1$. Markov conditioning therefore gives
+\[
+|\operatorname{Cov}_Q(W_1,W_{j+1})|\le2^{-(j-1)},\quad j\ge1,
+\qquad \operatorname{Var}_Q S_n\le5n.
+\]
+Chebyshev yields
+\[
+\Pr_Q\{S_n<nd_\tau/2\}\le\frac{20}{nd_\tau^2}\le\alpha.
+\]
+No null mixing assumption enters this alternative-only variance calculation. The deterministic count terminates under every null and the target. Moreover, by \eqref{eq:margin},
+\[
+N=n\le C_{\alpha,b}\tau^{-2}e^{2b\tau}
+\le C_{\alpha,\varepsilon}e^{(2\gamma+\varepsilon)\tau}
+\]
+for sufficiently large $\tau$. No observation is taken at the auxiliary time $s$.
+
+\subsection{Lower bound: stopped-history comparison}
+The budget $N$ counts sampled transitions. The reversible comparator $B$ has the same stationary law as $Q_4$. Its strictly positive semigroup converges to $\Pi$. The spectral estimate \eqref{eq:upperapprox} thus gives constants $C,\tau_*>0$ such that, for all $t\ge\tau\ge\tau_*$,
+\[
+\max_i D_{\rm KL}\bigl(e^{tQ_4}(i,\cdot)\Vert e^{tB}(i,\cdot)\bigr)
+\le C e^{-2\gamma\tau}.
+\]
+To see this, bound every comparator transition below by $\pi_j/2$ for $t\ge\tau_*$, use the entrywise discrepancy $O(e^{-\gamma t})$, and apply \eqref{eq:chisq}.
+
+Consider any admissible passive causal sampling and stopping policy with minimum gap $\tau$, common stationary initialization, and integrable transition count $N$ under $Q_4$. Include times, private random choices, stopping flags and any terminal randomization in the transcript. Given an identical history, policy kernels are the same under $Q_4$ and $B$, so contribute zero conditional relative entropy. The initial distribution is also identical. Stop the record at $N\wedge M$ and pad it after stopping. The finite-prefix chain rule gives
+\[
+D_{\rm KL}(\mathsf P_{Q_4}^{(M)}\Vert\mathsf P_B^{(M)})
+\le C e^{-2\gamma\tau}\mathbb E_{Q_4}(N\wedge M).
+\]
+Relative entropy increases to that of the full transcript on its generated sigma-field as $M\to\infty$. Monotone convergence therefore proves
+\[
+D_{\rm KL}(\mathsf P_{Q_4}^{\rm stopped}\Vert
+\mathsf P_B^{\rm stopped})
+\le C e^{-2\gamma\tau}\mathbb E_{Q_4}N.
+\]
+This argument covers state-dependent timing and causal stopping; it does not require independent sampled pairs. Infinite expected count makes the resulting lower bound trivial. Since identity-labeled $B$ is an admissible hidden null, binary data processing for a test with both errors at most $\alpha$ gives
+\[
+\mathbb E_{Q_4}N\ge C^{-1}h_\alpha e^{2\gamma\tau},\qquad
+h_\alpha=(1-2\alpha)\log\frac{1-\alpha}{\alpha}>0.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine the lower bound with the fixed-horizon construction for every $\varepsilon>0$.
+\end{proof}
+
+\section{A uniform four-parameter family}
+\label{sec:box}
+
+This extension preserves the same physical clock, observation protocol and unrestricted hidden equilibrium null. It is a relatively open family on four observed states.
+
+Retain $Q_0=Q_4$, $\pi=(1/4,1/4,1/4,1/4)$, $u$, $\Pi$, $U$, $F$, $\beta$ and the comparator $B$. Define
+\[
+A=(Q_0-Q_0^\top)/2,\qquad
+S=(Q_0+Q_0^\top)/2+U+\beta F,\qquad C=AS-SA.
+\]
+For $\theta=(h,k,l,m)$ in the box $|h|,|k|,|l|,|m|\le\delta=1/1000$, put
+\[
+Q_\theta=-U-(\beta+h)F+(1+k)S+lC+(1+m)A.
+\]
+
+\begin{theorem}[Uniform box]
+\label{thm:box}
+Every member is an irreducible reciprocal generator with stationary law $\pi$, satisfies $Q_\theta u=Q_\theta^\top u=-u$, and is nonnormal. For each fixed $0<\alpha<1/2$ and every $\varepsilon>0$, there are positive constants independent of $\theta$ such that, eventually in $\tau$,
+\[
+c_\alpha e^{2\gamma\tau}
+\le N^*(Q_\theta,\tau,\alpha)
+\le C_{\alpha,\varepsilon}e^{(2\gamma+\varepsilon)\tau}.
+\]
+The upper test and its deterministic count can be chosen identically for the entire box. Consequently $\tau^{-1}\log N^*$ converges uniformly on the box to $2\gamma$.
+\end{theorem}
+
+\begin{proof}
+\emph{All-parameter generator and spectral bounds.}
+Each of $F,S,C,A$ annihilates $\mathbf1,u$ on both sides. Their four-dimensional span is the full endomorphism space of $\operatorname{span}\{\mathbf1,u\}^{\perp}$. Direct rational identities give
+\[
+a^2=-\tfrac12\operatorname{tr}(A^2)=\frac{125736}{265225},\qquad
+\sigma^2=\tfrac12\operatorname{tr}(S^2)=\frac{986453}{2121800},
+\]
+where $a,\sigma$ denote the positive square roots. Also
+\[
+A^2=-a^2F,\qquad S^2=\sigma^2F,\qquad
+C^2=4a^2\sigma^2F.
+\]
+The three pairwise anticommutators vanish. These identities also establish independence: $A$ is nonzero and skew, while $S,C$ are nonzero independent traceless symmetric operators on the two-dimensional fast space, and $F$ is its identity.
+
+For $i\ne j$, the affine entrywise estimate is
+\[
+(Q_\theta)_{ij}
+\ge (Q_0)_{ij}-\delta\bigl(|F_{ij}|+|S_{ij}|+|C_{ij}|+|A_{ij}|\bigr)
+\ge\frac{1276299}{1644395000}>0.
+\]
+Thus positivity holds throughout the box, not just at its corners. The preserved row and column constraints then give the generator and stationary assertions.
+
+Set $W_\theta=(1+k)S+lC$ and
+\[
+\omega_\theta^2=(1+m)^2a^2-(1+k)^2\sigma^2-4l^2a^2\sigma^2.
+\]
+The exact lower bound is
+\[
+\omega_\theta^2\ge\Omega_*^2
+:=(1-\delta)^2a^2-(1+\delta)^2\sigma^2-4\delta^2a^2\sigma^2
+=\frac{4097319615580243}{562754405000000000}>0.
+\]
+Moreover $\beta+h\ge\beta_*:=253897/103000>\gamma>2$.
+The spectrum is $0,-1,-(\beta+h)\pm i\omega_\theta$. Since $W_\theta^2$ is a strictly positive scalar times $F$, both $W_\theta$ and $A$ are invertible on the fast space. They anticommute, so
+\[
+Q_\theta Q_\theta^\top-Q_\theta^\top Q_\theta
+=2(1+m)[A,W_\theta]\ne0.
+\]
+This proves nonnormality even at interior parameters.
+
+\emph{Uniform semigroup bounds and proof of the statistical conclusion.}
+The residual square identity gives exactly
+\[
+e^{tQ_\theta}=\Pi+e^{-t}U+
+e^{-(\beta+h)t}\left[
+\cos(\omega_\theta t)F+
+\frac{\sin(\omega_\theta t)}{\omega_\theta}
+\bigl(W_\theta+(1+m)A\bigr)\right].
+\]
+Let $\Omega_*=\sqrt{\Omega_*^2}$ and
+\[
+L_*=(1+\delta)(\sigma+a)+2\delta a\sigma,
+\qquad M_*=1+L_*/\Omega_*.
+\]
+The exact squares bound the operator norms of $S,A,C$ by $\sigma,a,2a\sigma$. Hence, uniformly over the box,
+\[
+\|e^{tQ_\theta}F\|\le M_*e^{-\beta_*t},\qquad
+\|e^{tQ_\theta}-e^{tB}\|\le(M_*+1)e^{-\gamma t}.
+\]
+All norms are on $L^2(\pi)$. The fixed positive transition floor for $B$ now gives a uniform row-KL constant. The stopped-history proof of Section~\ref{sec:main} supplies the claimed lower cost uniformly in $\theta$ and in every admissible causal policy.
+
+Choose one $b$ with $\gamma<b<\min\{\beta_*,\gamma+\varepsilon/2\}$. The previously constructed scores use only the fixed slow eigenfunction, comparator eigenfunction and certificate, and this $b$. Their slow covariance cancellation and stationary moments are identical for every target. The sole fast remainder is bounded by the common envelope $M_*e^{-\beta_*t}$, so one common starting time gives the required positive score mean throughout the box. The unrestricted-null moment bound is unchanged. Finally,
+\[
+\left\|\tfrac12(e^{\tau Q_\theta}+e^{2\tau Q_\theta})-\Pi\right\|
+\le e^{-\tau}+M_*e^{-\beta_*\tau}
+\]
+is eventually at most $1/2$ at a uniform time. The same dependent-score variance bound and deterministic budget therefore prove the upper cost uniformly.
+\end{proof}
+
+\begin{remark}
+Every target in the box has nonzero current with damping $\beta+h>\gamma$, whereas its statistical exponent is $2\gamma$. This local deformation keeps the stationary law and the slow eigenfunction fixed.
+\end{remark}
+
+\section{Interacting path families on increasing observed alphabets}
+\label{sec:path}
+
+Fix an integer $d\ge2$. At site $i$ choose any member
+$Q_i=Q_{\theta_i}$ of the box of Section~\ref{sec:box} independently, and choose
+$1/2000\le\eta_i\le1/1000$ for each path edge. On
+$\Omega_d=\{1,2,3,4\}^d$, with identity observation of every configuration,
+define tensor embeddings by a superscript $(i)$ and put
+\[
+\widehat Q=\sum_{i=1}^d Q_i^{(i)}
+ +\sum_{i=1}^{d-1}\eta_i Q_i^{(i)}Q_{i+1}^{(i+1)},\qquad
+\widehat B=\sum_{i=1}^d B^{(i)}
+ +\sum_{i=1}^{d-1}\eta_i B^{(i)}B^{(i+1)}.
+\]
+Let $\mathcal F_d$ denote this $(5d-1)$-parameter target family.
+All rates use the original physical time unit.
+
+\begin{theorem}[Path families]
+\label{thm:path}
+These are irreducible reciprocal generators with common stationary law
+$\mu_d(x)=4^{-d}$; $\widehat B$ is reversible and every $\widehat Q$ is
+nonnormal. For each fixed $0<\alpha<1/2$, every $\varepsilon>0$, and all
+sufficiently large $\tau$,
+\[
+\frac{h_\alpha}{C_d}e^{2\gamma\tau}
+\le N^*(\widehat Q,\tau,\alpha)
+\le C_{\alpha,\varepsilon}e^{(2\gamma+\varepsilon)\tau},
+\qquad C_d=2\,4^d(20^d+1)^2.
+\]
+The lower bound holds for every admissible causal policy using full
+configuration histories. The upper bound uses one common deterministic-count
+test for all $d$ and all parameters, with its constant and starting time
+independent of $d$. Consequently the logarithmic exponent is $2\gamma$
+uniformly over $\mathcal F_d$ for each fixed $d$. The same conclusion holds
+for the minimax budget of a common test over $\mathcal F_d$. No simultaneous
+growing-$d$ asymptotic is claimed.
+\end{theorem}
+
+\begin{proof}
+\emph{Generator, interaction and invariant sectors.}
+The exact local identities of Section~\ref{sec:box} imply
+\[
+\begin{aligned}
+&\|S\|,\|A\|<7/10,\quad \|C\|<98/100,\quad
+\|J_\theta\|\le70119/50000,\\
+&7/1000<\omega_\theta^2<1/50,\qquad
+\|J_\theta\|/\omega_\theta<17,
+\end{aligned}
+\]
+where $J_\theta=(1+k)S+lC+(1+m)A$. In particular $\|Q_\theta\|<4$.
+Writing $e_i(a)=-Q_i(a,a)<4$, a jump changing just site $i$ has rate
+\[
+Q_i(x_i,y_i)\left(1-\sum_{j\sim i}\eta_{ij}e_j(x_j)\right),
+\]
+and a jump changing precisely adjacent sites $i,j$ has rate
+$\eta_{ij}Q_i(x_i,y_i)Q_j(x_j,y_j)$. All other off-diagonal entries vanish.
+The single-jump bracket exceeds $0.99$. For the comparator the same argument
+works since $\max_a[-B(a,a)]=104/21<5$ and path degree is at most two.
+Thus both generators have nonnegative off-diagonals, positive connected
+single-jump graphs, and zero row and column sums. Reverse transitions
+exist for every allowed transition. Symmetry of $\widehat B$ proves
+reversibility.
+
+Each coordinate-only subspace reduces both the target and its adjoint,
+with restrictions $Q_i,Q_i^\top$: an interaction touching another constant
+factor vanishes. Hence each coordinate is exactly the original-clock CTMC
+$Q_i$, and its nonnormality implies global nonnormality. These interactions
+are nonzero: for adjacent sites,
+\[
+\widehat Q[u(x_i)u(x_{i+1})]=-(2-\eta_i)u(x_i)u(x_{i+1}).
+\]
+Every configuration is distinguished by $(u(x_1),\ldots,u(x_d))$,
+since the four values of $u$ are distinct. Coordinate generators identify
+the local parameters; adjacent double-jump rates then identify $\eta_i$.
+
+The generators agree on the entire space
+$\operatorname{span}\{\mathbf1,u\}^{\otimes d}$. Its product modes
+$u_I=\prod_{i\in I}u(x_i)$ have rates
+\[
+r(I)=|I|-\sum_{\{i,i+1\}\subset I}\eta_i.
+\]
+All modes with $|I|=1,2$ have rate below $\gamma$, while $|I|\ge3$
+gives $r(I)\ge |I|-(|I|-1)/1000\ge2.998>\gamma$.
+Thus the common sector below $\gamma$ has dimension $1+d+\binom d2$.
+
+\emph{Global spectrum, semigroup and history comparison.}
+The tensor product of the local eigenbases diagonalizes each global
+generator. Its decay rates are
+\[
+R=\sum_i r_i-\sum_i\eta_i r_i r_{i+1},
+\]
+where the target local rates belong to
+$\{0,1,\beta+h_i+i\omega_i,\beta+h_i-i\omega_i\}$ and the comparator
+rates belong to $\{0,1,\gamma,\Gamma\}$. All active rates have real part
+at least one and modulus below nine. If $m$ sites are active their induced
+path has at most $m-1$ edges; if one is fast,
+\[
+\operatorname{Re}R\ge r_{\rm fast,min}
+ +(m-1)-81(m-1)/1000
+=r_{\rm fast,min}+919(m-1)/1000.
+\]
+Here $r_{\rm fast,min}=\beta_*>\gamma$ for the target and $\gamma$ for
+the comparator. Tensor eigenbases remain bases at eigenvalue coincidences,
+so there are no resulting Jordan blocks. The comparator has gap exactly one,
+and its complementary sector has gap $\gamma$.
+
+The local fast spectral projectors
+$E_\pm=(F\mp iJ_\theta/\omega_\theta)/2$, together with $\Pi,U$, have
+sum of norms less than twenty. Tensorizing and cancelling the entire common
+sector therefore gives, in the uniform stationary norm (equivalently the
+Euclidean matrix norm),
+\[
+\|e^{t\widehat Q}-e^{t\widehat B}\|
+\le(20^d+1)e^{-\gamma t}.
+\]
+Since $\widehat B$ is symmetric with gap one,
+$|e^{t\widehat B}(x,y)-4^{-d}|\le e^{-t}$, so every entry is at least
+$1/(2\,4^d)$ when $t\ge T_d=\log(2\,4^d)$.
+The row chi-square inequality \eqref{eq:chisq} then yields
+\[
+\sup_x D_{\rm KL}\bigl(e^{t\widehat Q}(x,\cdot)
+\Vert e^{t\widehat B}(x,\cdot)\bigr)
+\le 2\,4^d(20^d+1)^2e^{-2\gamma t}.
+\]
+Applying the finite-prefix history argument of Section~\ref{sec:main} to these full
+configuration kernels, with the same stationary start, gives
+$D_{\rm KL}(\mathsf P_{\widehat Q}^{(M)}\Vert
+\mathsf P_{\widehat B}^{(M)})
+\le C_de^{-2\gamma\tau}\mathbb E_{\widehat Q}(N\wedge M)$.
+For completeness, one may apply binary data processing directly to
+$\{N\le M,\ \text{reject}\}$ and then let $M\to\infty$; finite target
+expectation implies target termination, and null rejection probability is
+at most $\alpha$. The limiting binary divergence is at least $h_\alpha$.
+Thus the displayed cost lower bound holds without imposing any
+coordinate-based restriction on the policy.
+
+\emph{One common test and dimension-independent target dependence.}
+Choose $\gamma<b<\min\{\beta_*,\gamma+\varepsilon/2\}$ and use exactly
+the earlier four-label arrays $r_1,r_2$ and margin $d_\tau$.
+The uniform local fast bound can here be taken as
+$\|e^{tQ_i}F\|\le18e^{-\beta_*t}$, so their target means are at least
+$d_\tau\ge c_b\tau e^{-b\tau}$ at a common starting time.
+Define scores on full configurations by
+\[
+R_k(x,y)=\frac1d\sum_{i=1}^d r_k(x_i,y_i),\qquad k=1,2.
+\]
+They are symmetric and bounded by one. For every stationary hidden
+reversible null with configuration labels, projection to coordinate $i$
+is an admissible four-label observation, with arbitrary marginal.
+The universal four-label mean inequality thus applies to every summand;
+the averaged scores have null mean at most zero. Under every target the
+coordinate restrictions give mean at least $d_\tau$. Lemma~\ref{lem:posop}
+applies on the full hidden space and gives
+$\mathbb E_{\rm null}e^{\theta S_n}\le e^{32n\theta^2}$.
+
+To control dependence under the target, first note that the local symmetric
+fast block has damping at least
+$\beta_*-[1.001(0.7)+0.001(0.98)]>1$; the $u$-mode has damping one.
+Decompose the mean-zero global space into orthogonal sectors specifying
+the $m$ mean-zero tensor factors. Each sector reduces $\widehat Q$.
+The local sum has numerical damping at least $m$. An interaction is zero
+unless both endpoints are active, has norm below $16/1000$, and there
+are at most $m-1$ active edges. Therefore
+\[
+\operatorname{Re}\langle f,-\widehat Qf\rangle
+\ge[m-0.016(m-1)]\|f\|^2\ge\|f\|^2
+\]
+on each such sector and hence on their orthogonal sum. Differentiating
+$\|e^{t\widehat Q}f\|^2$ proves
+$\|e^{t\widehat Q}-\Pi_d\|\le e^{-t}$, uniformly in $d$.
+The fair-gap sampled kernel is thus eventually a contraction by $1/2$.
+The earlier endpoint-conditioning argument applies to the bounded scores
+$R_k$ and gives $\operatorname{Var}_{\widehat Q}S_n\le5n$.
+Use independent fair gaps $\tau,2\tau$, the same threshold $nd_\tau/2$,
+and the same count
+\[
+n=\left\lceil d_\tau^{-2}
+\max\{512\log(1/\alpha),20/\alpha\}\right\rceil.
+\]
+The universal exponential bound and the target variance bound give the two
+errors at most $\alpha$, uniformly in all displayed parameters and $d$.
+The score-size estimate gives the claimed upper cost. All observations
+respect the minimum gap; the small auxiliary $s$ remains only a proof
+parameter. Counting the initial observation adds one as before.
+\end{proof}
+
+\begin{remark}
+The interactions commute as polynomials in local tensor generators,
+preserve coordinate invariant spaces and require bounded neighbouring
+coupling. These are genuine simultaneously jumping path processes, and
+the common sector below $\gamma$ grows with $d$; the construction is a commuting
+polynomial lift preserving coordinate spaces, not a general theory of
+interacting nonnormal networks.
+\end{remark}
+
+\section{Generators with a two-sided slow eigenvector}
+\label{sec:class}
+
+The arguments of Sections~\ref{sec:pair}--\ref{sec:main} use only a few properties of $Q_4$. This section isolates them.
+
+Let $n\ge3$ and let $Q$ be an irreducible reciprocal generator on $\{1,\ldots,n\}$ with stationary law $\pi$. Write $Q^\sharp=D_\pi^{-1}Q^\top D_\pi$ for its adjoint in $L^2(\pi)$. Assume that there are $\lambda>0$ and a real vector $u$ with pairwise distinct entries such that
+\begin{equation}
+Qu=Q^\sharp u=-\lambda u.
+\label{eq:twosided}
+\end{equation}
+Then $\lambda\langle\mathbf1,u\rangle_\pi=-\pi^\top Qu=0$. Put $X=\{\mathbf1,u\}^{\perp_\pi}$ and let $F$ be the $\pi$-orthogonal projector onto $X$. For $f\in X$, $\langle\mathbf1,Qf\rangle_\pi=\langle Q^\sharp\mathbf1,f\rangle_\pi=0$ because $Q^\sharp\mathbf1=D_\pi^{-1}Q^\top\pi=0$, and $\langle u,Qf\rangle_\pi=-\lambda\langle u,f\rangle_\pi=0$. Hence $X$ and $\operatorname{span}\{\mathbf1,u\}$ are both $Q$-invariant, and $F$ commutes with $Q$. Define
+\[
+\beta(Q)=\min\{-\operatorname{Re}z:\ z\in\operatorname{spec}(Q|_X)\}.
+\]
+Irreducibility gives $\beta(Q)>0$, since $0$ is a simple eigenvalue with eigenvector $\mathbf1\notin X$. Relabel the states so that $u_1<\cdots<u_n$, and let $B=B(\pi,u,\lambda)$ be the birth--death generator of Lemma~\ref{lem:completion}. It is $\pi$-self-adjoint, irreducible, and preserves $X$. Put
+\[
+\gamma^*(\pi,u,\lambda)=\min\operatorname{spec}(-B|_X)>0.
+\]
+By Lemma~\ref{lem:completion} and the Rayleigh formula, $\gamma^*$ is the largest value of $\min\operatorname{spec}(-R|_X)$ over all $\pi$-reversible generators $R$ on the same $n$ states with $Ru=-\lambda u$, and $B$ attains it.
+
+For $Q_4$, \eqref{eq:twosided} holds with uniform $\pi$, $u=(-10,-1,2,9)^\top$ and $\lambda=1$; Section~\ref{sec:Q4} gives $\beta(Q_4)=254/103$ and $\gamma^*=\gamma$.
+
+\begin{theorem}[Two-sided slow mode]
+\label{thm:class}
+Let $Q,\pi,u,\lambda$ satisfy the assumptions above, write $\beta=\beta(Q)$, $\gamma^*=\gamma^*(\pi,u,\lambda)$, and fix $0<\alpha<1/2$.
+\begin{enumerate}
+\item[(i)] $\displaystyle\liminf_{\tau\to\infty}\frac{\log N^*(Q,\tau,\alpha)}{\tau}\ge2\min\{\beta,\gamma^*\}$.
+\item[(ii)] If $\gamma^*<\beta$, then $\displaystyle\limsup_{\tau\to\infty}\frac{\log N^*(Q,\tau,\alpha)}{\tau}\le2\gamma^*$.
+\item[(iii)] Consequently, if $\gamma^*<\beta$, then
+\[
+\lim_{\tau\to\infty}\frac{\log N^*(Q,\tau,\alpha)}{\tau}=2\gamma^*=2\min\{\beta,\gamma^*\}.
+\]
+\item[(iv)] If $Q$ is $\pi$-reversible, then $\gamma^*\ge\beta$ and $N^*(Q,\tau,\alpha)=+\infty$ for every $\tau>0$. If $Q$ is normal in $L^2(\pi)$, then $\gamma^*\ge\beta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Semigroup comparison.}
+Let $\Pi=\mathbf1\pi^\top$ and $U=uu^\top D_\pi/\|u\|_\pi^2$. Both $Q$ and $B$ act on $\operatorname{span}\{\mathbf1,u\}$ as $0$ on $\mathbf1$ and $-\lambda$ on $u$, and both commute with $F$. Hence
+\[
+e^{tQ}-e^{tB}=e^{tQ}F-e^{tB}F.
+\]
+The Jordan form of $Q|_X$ gives a constant $C_Q$ with $\|e^{tQ}F\|\le C_Q(1+t)^ne^{-\beta t}$, and self-adjointness gives $\|e^{tB}F\|=e^{-\gamma^*t}$, all norms on $L^2(\pi)$. With $\mu=\min\{\beta,\gamma^*\}$,
+\begin{equation}
+\|e^{tQ}-e^{tB}\|\le(C_Q+1)(1+t)^ne^{-\mu t}.
+\label{eq:classcomparison}
+\end{equation}
+
+\emph{(i) Lower bound.}
+The identity-labelled $B$ is an irreducible member of $\mathcal H$ with stationary law $\pi$. Since $e^{tB}\to\Pi$, every entry of $e^{tB}$ is at least $\pi_j/2$ for $t\ge t_0$. Entries are bounded by a constant multiple of the $L^2(\pi)$ operator norm, so \eqref{eq:chisq} and \eqref{eq:classcomparison} give
+\[
+\max_iD_{\rm KL}\bigl(e^{tQ}(i,\cdot)\Vert e^{tB}(i,\cdot)\bigr)\le C(1+t)^{2n}e^{-2\mu t},\qquad t\ge t_0.
+\]
+The right side is decreasing for $t\ge n/\mu$. Thus for $\tau\ge\max\{t_0,n/\mu\}$ every sampled transition with gap $t\ge\tau$ contributes at most $C(1+\tau)^{2n}e^{-2\mu\tau}$. The stopped-history argument of Section~\ref{sec:main} applies verbatim and gives
+\[
+N^*(Q,\tau,\alpha)\ge\frac{h_\alpha}{C(1+\tau)^{2n}}e^{2\mu\tau},
+\]
+which proves (i).
+
+\emph{(ii) Upper bound: certificate.}
+Fix $b$ with $\gamma^*<b<\beta$. Choose a real $w\in X$ with $-Bw=\gamma^*w$ and $\|w\|_\pi=1$. Define $\psi_1=0$ and $\psi_{k+1}-\psi_k=(w_{k+1}-w_k)^2/(u_{k+1}-u_k)$. As in Lemma~\ref{lem:completion}, Cauchy--Schwarz over consecutive increments gives
+\[
+(w_i-w_j)^2\le(u_i-u_j)(\psi_i-\psi_j)\qquad\hbox{for all }i,j.
+\]
+With the conductances $c_k$ of $B$,
+\[
+\lambda\langle\psi,u\rangle_\pi=\langle\psi,-Bu\rangle_\pi
+=\sum_{k<n}c_k(\psi_{k+1}-\psi_k)(u_{k+1}-u_k)
+=\sum_{k<n}c_k(w_{k+1}-w_k)^2=\gamma^*,
+\]
+so $\langle\psi,u\rangle_\pi=\gamma^*/\lambda$.
+
+\emph{(ii) Upper bound: lags and scores.}
+Set $s=(b-\gamma^*)/b^2$, $c=1-e^{-\lambda s}$ and
+\[
+\Delta=1-e^{-bs}-\frac{\gamma^*}{\lambda}\,c.
+\]
+Since $1-e^{-bs}\ge bs-\tfrac12b^2s^2$ and $c\le\lambda s$, $\Delta\ge(b-\gamma^*)^2/(2b^2)>0$. Put $Z=\sqrt2\,e^{-\lambda s}\|\psi\|_\infty$, $\kappa=Z^2/\Delta$, and, for $\tau\ge s$, $p=s/\tau\in(0,1]$, $A_\tau=1-(1-p)e^{-bs}$, $L_\tau=pe^{b(\tau-s)}$. The procedure uses the two gaps $t_1=\tau$ and $t_2=\tau+s$; both are at least $\tau$, and $t_2\le2\tau$. At each sampled transition the observer chooses $k\in\{1,2\}$ independently and fairly before seeing its endpoint, waits $t_k$, and scores the transition with $\ell_k$, where $\phi_\tau(i)=A_\tau w_i^2-c\psi_iu_i-\kappa u_i^2-\Delta/4$ and
+\[
+\begin{aligned}
+\ell_1(i,j)&=\tfrac12(\phi_\tau(i)+\phi_\tau(j))-2L_\tau w_iw_j+2\kappa\Bigl(1+\frac\tau s\Bigr)e^{\lambda\tau}u_iu_j,\\
+\ell_2(i,j)&=\tfrac12(\phi_\tau(i)+\phi_\tau(j))-2\kappa\,\frac\tau s\,e^{\lambda(\tau+s)}u_iu_j.
+\end{aligned}
+\]
+For a hidden null with semigroup $e^{-tH}$ and lift $V$, let $a,f,c_{\psi u}$ be as in the proof of Lemma~\ref{lem:scoremeans}, and
+\[
+E=\|Vu\|^2-\Bigl(1+\frac\tau s\Bigr)e^{\lambda\tau}\langle Vu,e^{-\tau H}Vu\rangle+\frac\tau s\,e^{\lambda(\tau+s)}\langle Vu,e^{-(\tau+s)H}Vu\rangle.
+\]
+Both endpoint marginals of the stationary pair law are the label marginal, so expanding $E$ shows that the fair-lag mean of the scores equals
+\[
+A_\tau a-L_\tau f-c\,c_{\psi u}-\kappa E-\Delta/4.
+\]
+Put $Y=e^{\lambda\tau}e^{-\tau H}$, a nonnegative self-adjoint operator. Then $e^{-sH}=e^{-\lambda s}Y^p$, $e^{-(\tau+s)H}=e^{-\lambda(\tau+s)}Y^{1+p}$ and $E=\langle Vu,G_p(Y)Vu\rangle$, where
+\[
+G_p(x)=1-\Bigl(1+\frac1p\Bigr)x+\frac{x^{1+p}}p,\qquad x\ge0.
+\]
+We claim $(1-x^p)^2\le2G_p(x)$ for $x\ge0$ and $0<p\le1$. Indeed $G_p(1)=0$ and $G_p'(x)=\frac{1+p}p(x^p-1)$. For $0\le x<1$, concavity gives $1-z^p\ge p(1-z)$ on $[x,1]$, hence $G_p(x)\ge\frac{1+p}2(1-x)^2$, while $0\le1-x^p\le1-x$. For $x>1$,
+\[
+(x^p-1)^2=\int_1^x2pz^{p-1}(z^p-1)\,dz\le2p\int_1^x(z^p-1)\,dz=\frac{2p^2}{1+p}G_p(x).
+\]
+In particular $G_p\ge0$ on $[0,\infty)$, so $E\ge0$. Spectral calculus for the positive self-adjoint operator $Y$ therefore gives $\|(e^{-sH}-e^{-\lambda s}I)Vu\|^2=e^{-2\lambda s}\|(Y^p-I)Vu\|^2\le2e^{-2\lambda s}E$. The certificate and \eqref{eq:dirichlet} give
+\[
+a-\langle Vw,e^{-sH}Vw\rangle\le\langle V\psi,(I-e^{-sH})Vu\rangle\le c\,c_{\psi u}+Z\sqrt E.
+\]
+The Jensen and weighted arithmetic--geometric mean step of Lemma~\ref{lem:scoremeans} involves only $b,s,\tau$ and the lag-$\tau$ covariance $f$, and gives $\langle Vw,e^{-sH}Vw\rangle\le(1-p)e^{-bs}a+L_\tau f$. With $Z\sqrt E\le\kappa E+\Delta/4$, the null mean is nonpositive, for every hidden null and every stationary label marginal.
+
+Under $Q$ the pair law at lag $t$ is $D_\pi e^{tQ}$. Then $a=1$, $c_{\psi u}=\gamma^*/\lambda$, and the target analogue of $E$ is $\|u\|_\pi^2\bigl(1-(1+\tau/s)+\tau/s\bigr)=0$ because $e^{tQ}u=e^{-\lambda t}u$. Since $w\in X$, $|\langle w,e^{\tau Q}w\rangle_\pi|=|\langle w,e^{\tau Q}Fw\rangle_\pi|\le C_Q(1+\tau)^ne^{-\beta\tau}$. The target mean is therefore
+\[
+\Delta+pe^{-bs}-\Delta/4-L_\tau\langle w,e^{\tau Q}w\rangle_\pi
+\ge\tfrac34\Delta-C_Q(1+\tau)^ne^{-(\beta-b)\tau}\ge\Delta/2
+\]
+for all large $\tau$, because $b<\beta$.
+
+\emph{(ii) Upper bound: test.}
+All quantities other than $L_\tau$ and the two $u_iu_j$ coefficients in $\ell_1,\ell_2$ are bounded independently of $\tau$, and those coefficients are at most $C\tau e^{\lambda\tau}$. By Lemma~\ref{lem:gapismonotone}, $b>\gamma^*>\lambda$, so $M_\tau=\max\{1,\max_{k,i,j}|\ell_k(i,j)|\}\le C(e^{b\tau}+\tau e^{\lambda\tau})\le C'e^{b\tau}$ for $\tau\ge s$. Normalize $r_k=\ell_k/M_\tau$ and $d_\tau=\Delta/(2M_\tau)<1/2$. By Lemma~\ref{lem:posopgap}, the moment bound of Lemma~\ref{lem:posop} holds for the gaps $\tau,\tau+s$; it does not use the size of the label alphabet, so it applies to $r_1,r_2$. Since $Q$ is irreducible, $\|\tfrac12(e^{\tau Q}+e^{(\tau+s)Q})-\Pi\|_{L^2(\pi)}\le1/2$ for large $\tau$. The fixed-horizon test of Section~\ref{sec:main}, with the same $n$ and threshold and with the gaps $\tau,\tau+s$, therefore has both errors at most $\alpha$; the variance bound uses only this sampled kernel. Hence
+\[
+N=n\le C_\alpha M_\tau^2\le C'_\alpha e^{2b\tau}.
+\]
+Letting $b\downarrow\gamma^*$ proves (ii). The constants and the starting time depend on $Q$, $\alpha$ and $b$; no uniformity in $Q$ is claimed. Part (iii) follows from (i) and (ii).
+
+\emph{(iv)} If $Q$ is $\pi$-reversible, $Q$ itself is a $\pi$-reversible generator with $Qu=-\lambda u$. Lemma~\ref{lem:completion} gives $\langle v,-Qv\rangle_\pi\le\langle v,-Bv\rangle_\pi$ for all $v$, and both operators are self-adjoint and preserve $X$, so $\beta=\min\operatorname{spec}(-Q|_X)\le\gamma^*$. The identity-labelled $Q$ belongs to $\mathcal H$. An admissible procedure would reject with probability at most $\alpha$ and at least $1-\alpha>\alpha$ under the same law, so none exists and $N^*=+\infty$. If $Q$ is normal in $L^2(\pi)$, then $R=\tfrac12(Q+Q^\sharp)$ is a $\pi$-reversible generator: its off-diagonal entries $\tfrac12(Q_{ij}+\pi_jQ_{ji}/\pi_i)$ are nonnegative and $R\mathbf1=0$. It satisfies $Ru=-\lambda u$. Normality makes $Q|_X$ unitarily diagonalizable with $R|_X$ diagonal in the same basis, so $\min\operatorname{spec}(-R|_X)=\beta$. Lemma~\ref{lem:completion} then gives $\gamma^*\ge\beta$.
+\end{proof}
+
+The two lemmas used in part (ii) follow.
+
+\begin{lemma}[The slow mode is the spectral gap of the completion]
+\label{lem:gapismonotone}
+In the setting of Theorem~\ref{thm:class}, $\lambda$ is the smallest nonzero eigenvalue of $-B$, and $\operatorname{spec}(-B|_X)\subset(\lambda,\infty)$. In particular $\gamma^*>\lambda$.
+\end{lemma}
+
+\begin{proof}
+The eigenvalues of $-B$ are simple: $B$ is tridiagonal with positive off-diagonal entries, so the eigenvalue equation determines an eigenvector recursively from its first entry. Let $0=\mu_0<\mu_1<\cdots<\mu_{n-1}$ be these eigenvalues, with real eigenvectors $g_0=\mathbf1,g_1,\ldots,g_{n-1}$, pairwise $\pi$-orthogonal. Since $-Bu=\lambda u$ and $u\ne0$ is not constant, $\lambda=\mu_j$ for some $j\ge1$, and $u$ is a multiple of $g_j$.
+
+The semigroup $e^{tB}$ maps nondecreasing functions to nondecreasing functions. Indeed, for small $h>0$ the matrix $P=I+hB$ is stochastic and tridiagonal with $P_{k,k+1}+P_{k+1,k}\le1$; its tail sums $\sum_{l\ge m}P_{kl}$ are then nondecreasing in $k$ for every $m$ (they equal $0$ for $k\le m-2$, $P_{m-1,m}$ for $k=m-1$, $1-P_{m,m-1}$ for $k=m$, and $1$ for $k\ge m+1$), so $P$ preserves nondecreasing functions, and $e^{tB}=\lim_{N\to\infty}(I+tB/N)^N$.
+
+The indicators $\mathbf 1_{\{\ge m\}}$, $m=1,\ldots,n$, span $\mathbb R^n$, so $\langle\mathbf 1_{\{\ge m\}},g_1\rangle_\pi\ne0$ for some $m$. For $f=\mathbf 1_{\{\ge m\}}$,
+\[
+e^{\mu_1t}\bigl(e^{tB}f-\langle f,\mathbf1\rangle_\pi\mathbf1\bigr)\longrightarrow\frac{\langle f,g_1\rangle_\pi}{\|g_1\|_\pi^2}\,g_1\qquad(t\to\infty).
+\]
+The left side is nondecreasing for every $t$, so $g_1$ or $-g_1$ is nondecreasing; call it $g$. It is nonconstant because $g\perp_\pi\mathbf1$ and $g\ne0$. Since $u$ and $g$ have $\pi$-mean zero,
+\[
+2\langle u,g\rangle_\pi=\sum_{i,k}\pi_i\pi_k(u_i-u_k)(g_i-g_k)>0,
+\]
+because every term is nonnegative and a pair with $g_i\ne g_k$ gives a positive term. Eigenvectors for distinct eigenvalues are $\pi$-orthogonal, so $j=1$ and $\lambda=\mu_1$. The space $X$ is spanned by $g_2,\ldots,g_{n-1}$, whose eigenvalues exceed $\mu_1$.
+\end{proof}
+
+\begin{lemma}[Second gap in $\lbrack\tau,2\tau\rbrack$]
+\label{lem:posopgap}
+Lemma~\ref{lem:posop} remains true when the fair gap choice $\tau,2\tau$ is replaced by a fair choice between $\tau$ and any fixed $t_2\in[\tau,2\tau]$, with $r_2$ used after the gap $t_2$ and the hypothesis on the stationary mean read for these gaps.
+\end{lemma}
+
+\begin{proof}
+In the proof of Lemma~\ref{lem:posop}, replace $T^2$ by $T_2=e^{-t_2H}$ in $K$, $A$ and $T_\theta$, and keep $T=e^{-\tau H}$. Since $T_2\preceq T$, still $I-T\preceq I-K$. The normalization bounds hold as before: $\|Th-h\|^2\le\langle h,(I-T)h\rangle\le d$ because $(1-t)^2\le1-t$ on $[0,1]$; $1-q^2=\langle h,(I-T^2)h\rangle\le2d$; $\tau\langle g,Hg\rangle\le d/q^2$ by $xe^{-2x}\le1-e^{-x}$; and $\langle g,(I-K)g\rangle\le d/q^2$ because $T$ commutes with $K$ and $\|T\|\le1$. The path relative entropy is now computed on $[0,t_2]$ and equals $t_2\langle g,Hg\rangle\le2\tau\langle g,Hg\rangle\le4d$. The remaining steps do not use the value of the second gap.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:main} is the case $Q=Q_4$ of part (iii); the proof in Section~\ref{sec:main} gives sharper polynomial factors. It uses the gaps $\tau,2\tau$, whose slow-mode penalty has coefficient $e^{2\lambda\tau}$; that suffices there because $\gamma>2=2\lambda$, but in general the same argument with the gaps $\tau,2\tau$ yields only the bound $2\max\{\gamma^*,2\lambda\}$. The gaps $\tau,\tau+s$ reduce the coefficient to $O(\tau e^{\lambda\tau})$, which Lemma~\ref{lem:gapismonotone} makes negligible. Part (iv) shows that $2\min\{\beta,\gamma^*\}$ is not the exponent in general when $\gamma^*\ge\beta$: for reversible $Q$ it is finite while $N^*=+\infty$. The regime $\gamma^*<\beta$ forces irreversibility and, by (iv), nonnormality in $L^2(\pi)$.
+\end{remark}
+
+\medskip
+\noindent\textbf{Outlook.} The regime $\gamma^*\ge\beta$ with irreversible $Q$ remains open. There part (i) gives the lower bound $2\beta$ up to polynomial factors, and part (iv) shows that the expression $2\min\{\beta,\gamma^*\}$ is not the exponent for reversible $Q$; we do not determine the exponent for irreversible $Q$ in this regime. The window of \cite[Eq.~(12)]{Aznagulov2026} applies under its own hypotheses. Lemma~\ref{lem:completion} also requires distinct entries of $u$; ties are not treated.
+
+\section{Relation to prior work}
+\label{sec:prior}
+
+For Aznagulov \cite{Aznagulov2026}, the normal theorem is Eq.~(3), the nonnormal window is Eq.~(12), and the universal concentration theorem is Eq.~(8), with proofs in the ancillary supplement of that submission. That concentration statement requires antisymmetric bounded endpoint scores and an independently Poissonized count. The present symmetric scores, potentially nonzero on the diagonal, are outside that statement's hypotheses. The deterministic-count positive-operator Lemma~\ref{lem:posop} instead exploits nonpositive stationary mean under \emph{every} hidden reversible model, including its reversible changes of stationary law; the earlier theorem does not directly supply that implication. For $Q_4$ the spectral window of \cite[Eq.~(12)]{Aznagulov2026} gives exponents $[2,2\beta]$; the completion and symmetric-score arguments here give $2\gamma$, strictly between these endpoints.
+
+Nagayama, Kolchinsky and Ito \cite{NagayamaKolchinskyIto2026} decompose the stationary entropy production of Ornstein--Uhlenbeck processes into oscillatory and nonnormal contributions. This is relevant physical background, but those identities do not provide the snapshot-testing guarantees required here. Concentration bounds for time-integrated currents and activities of continuous-time Markov chains have earlier precedent in Bakewell-Smith, Girotti, Gu\c{t}\u{a} and Garrahan \cite{BakewellSmith2023}.
+
+\section*{AI assistance disclosure}
+
+OpenAI GPT-5.6 Sol, accessed through ChatGPT and Codex, was used to develop and audit the proofs for the explicit generator and its extensions, and for drafting. Anthropic Claude Opus 5.5, used through Claude Code, was used to rewrite the note, verify the constants exactly, and derive Theorem~\ref{thm:class}. The author reviewed and takes responsibility for every statement and proof. AI systems are not authors of this work, and the work has not been peer reviewed.
+
+% --- inlined main.bbl ---
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\par\medskip\noindent\textbf{Supplementary material.}\enspace
+The \proofhref{https://github.com/SamPetkov/nonnormal-observation-cost}{companion repository on GitHub} contains the supporting material and a guide to its scope.
+The \href{https://hexagonmath.org/2611.00661v1}{original version on Hexagon} remains available.
+\par\medskip
+\begin{thebibliography}{1}
+
+\bibitem{Aznagulov2026}
+Murad Aznagulov, \emph{The spectral cost of detecting nonequilibrium at finite
+  temporal resolution}, 2026, arXiv:2609.37205, version~1 (29 September 2026).
+
+\bibitem{BakewellSmith2023}
+George Bakewell-Smith, Federico Girotti, M{\u{a}}d{\u{a}}lin Gu{\c{t}}{\u{a}},
+  and Juan~P. Garrahan, \emph{General upper bounds on fluctuations of
+  trajectory observables}, Physical Review Letters \textbf{131} (2023), 197101.
+
+\bibitem{NagayamaKolchinskyIto2026}
+Ryuna Nagayama, Artemy Kolchinsky, and Sosuke Ito, \emph{Oscillatory-nonnormal
+  decomposition of dissipation in {O}rnstein-{U}hlenbeck processes}, 2026,
+  arXiv:2606.07263, version~2 (1 July 2026).
+
+\end{thebibliography}
+
+% --- end inlined bibliography ---
+
+\end{document}

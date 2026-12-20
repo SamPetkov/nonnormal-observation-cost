@@ -1,5 +1,7 @@
 # Observation cost in a four-state nonnormal network
 
+[Hexagon 2611.00661v1](https://hexagonmath.org/2611.00661v1) · [Single-column PDF](reading-edition/main.pdf) · [LaTeX source](reading-edition/main.tex)
+
 [Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 86 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
 
 The question is how many snapshots reveal that a stationary Markov chain is out of equilibrium. A test may choose its next observation time based on the record so far, subject to a minimum delay $\tau$. The false-alarm constraint covers every finite stationary reversible chain seen through deterministic labels, even if its hidden state space is much larger.
@@ -28,7 +30,7 @@ Circle area gives the computed probability of each ordered pair for two specific
 
 ## Preprint
 
-[Samuil Petkov](https://orcid.org/0009-0009-9889-253X), École normale supérieure, Université PSL, Paris, France. [*Observation cost of nonequilibrium in nonnormal networks: a matched exponent for an explicit four-state generator*](https://hexagonmath.org/abs/2611.00661v1). Hexagon 2611.00661v1, 19 November 2026. [PDF](https://hexagonmath.org/pdf/2611.00661v1) · [LaTeX](paper/main.tex)
+[Samuil Petkov](https://orcid.org/0009-0009-9889-253X), École normale supérieure, Université PSL, Paris, France. [*Observation cost of nonequilibrium in nonnormal networks: a matched exponent for an explicit four-state generator*](https://hexagonmath.org/2611.00661v1). Hexagon 2611.00661v1, 19 November 2026. [PDF](https://hexagonmath.org/pdf/2611.00661v1) · [LaTeX](paper/main.tex)
 
 ## Check the four-state example
 
